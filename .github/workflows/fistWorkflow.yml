@@ -43,7 +43,7 @@ jobs:
       - name: Deploy
         uses: azure/sql-action@v2
         with:
-              connection-string: 'Server=tcp:dp3000-shahowyu.database.windows.net,1433;Initial Catalog=dp800;Persist Security Info=False;User ID=shahow;Password=aA887069;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;'
+              connection-string: ${{secrets.AZURE_CONNSTR}}
               action: 'publish'
               path: 'bin/Debug/dp800.dacpac'
 

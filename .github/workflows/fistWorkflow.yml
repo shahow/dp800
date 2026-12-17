@@ -31,7 +31,17 @@ jobs:
         with:
             dotnet-version: '8.0.x'
       
-
       # Build the SQL Database Projects
       - name: Run a multi-line script
         run: dotnet build dp800.sqlproj
+
+      # Deploy the SQL Database Project
+      - name: Deploy
+        uses: azure/sql-action@v2
+        with:
+              connection-string: 'Server=tcp:dp3000-shahowyu.database.windows.net,1433;Initial Catalog=dp800;Persist Security Info=False;User ID=shahow;Password=aA887069;MultipleActiveResultSets=False;Encrypt=True;TrustServerCertificate=False;Connection Timeout=30;'
+              action: 'publish'
+              path: 'bin/Debug/dp800.dacpac'
+
+
+

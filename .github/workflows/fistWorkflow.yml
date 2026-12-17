@@ -34,6 +34,10 @@ jobs:
       # Build the SQL Database Projects
       - name: Run a multi-line script
         run: dotnet build dp800.sqlproj
+        
+      # Install SqlPackage
+      - name: Install SqlPackage
+        run: dotnet tool install --global Microsoft.SqlPackage
 
       # Deploy the SQL Database Project
       - name: Deploy
